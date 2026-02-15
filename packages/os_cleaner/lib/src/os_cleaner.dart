@@ -16,5 +16,6 @@ class OSCleaner {
     analysis: analysis,
     categoryIds: categoryIds,
   );
+
   Future<void> uninstall() async => _platformCleaner.uninstall();
 }

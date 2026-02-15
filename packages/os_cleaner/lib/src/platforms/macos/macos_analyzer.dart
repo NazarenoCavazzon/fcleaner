@@ -44,7 +44,7 @@ class MacOSAnalyzer implements PlatformAnalyzer {
       _scanApplications,
       _scanVirtualization,
       _scanOrphanedData,
-      if (systemInfo.isAppleSilicon) _scanAppleSilicon,
+      if (systemInfo.isArm) _scanAppleSilicon,
     ];
 
     return Future.wait(

@@ -49,6 +49,7 @@ class CleanupCategories extends StatelessWidget {
                   }
 
                   return AlignedGridView.count(
+                    physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     crossAxisCount: crossAxisCount,
                     crossAxisSpacing: 16,

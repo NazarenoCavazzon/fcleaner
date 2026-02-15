@@ -17,5 +17,5 @@ class SystemInfo {
       ? (totalDiskSpace - freeDiskSpace) / totalDiskSpace
       : 0;
 
-  bool get isAppleSilicon => architecture == 'arm64';
+  bool get isArm => architecture == 'arm64';
 }
