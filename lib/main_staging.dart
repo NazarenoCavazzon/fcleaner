@@ -1,10 +1,22 @@
+import 'package:cleaner_repository/cleaner_repository.dart';
+import 'package:disk_usage/disk_usage.dart';
 import 'package:fcleaner/app/app.dart';
 import 'package:fcleaner/bootstrap.dart';
-import 'package:os_cleaner/os_cleaner.dart';
 
 Future<void> main() async {
   await bootstrap(() async {
-    final platformCleaner = await createPlatformCleaner();
-    return App(platformCleaner: platformCleaner);
+    final cleanerRepository = CleanerFactory.create(
+      diskSpaceProvider: () async {
+        final results = await Future.wait([
+          DiskUsage.totalSpace(),
+          DiskUsage.freeSpace(),
+        ]);
+        return DiskSpaceInfo(
+          totalBytes: results[0] ?? 0,
+          freeBytes: results[1] ?? 0,
+        );
+      },
+    );
+    return App(cleanerRepository: cleanerRepository);
   });
 }

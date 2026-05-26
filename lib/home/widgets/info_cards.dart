@@ -1,9 +1,9 @@
+import 'package:cleaner_repository/cleaner_repository.dart';
 import 'package:fcleaner/home/cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:os_cleaner/os_cleaner.dart';
 import 'package:ui/ui.dart';
 
 class InfoCards extends StatelessWidget {

@@ -65,7 +65,9 @@ class StorageOverview extends StatelessWidget {
                 ),
               ),
               Text(
-                '${(usedSpaceInGb / totalSpaceInGb * 100).toStringAsFixed(1)}%',
+                totalSpaceInGb > 0
+                    ? '${(usedSpaceInGb / totalSpaceInGb * 100).toStringAsFixed(1)}%'
+                    : 'N/A',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                   color: Theme.of(context).colorScheme.onSurface,
@@ -75,7 +77,7 @@ class StorageOverview extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           LinearProgressIndicator(
-            value: usedSpaceInGb / totalSpaceInGb,
+            value: totalSpaceInGb > 0 ? usedSpaceInGb / totalSpaceInGb : 0,
             color: Theme.of(context).colorScheme.primary,
             minHeight: 12,
             borderRadius: BorderRadius.circular(100),

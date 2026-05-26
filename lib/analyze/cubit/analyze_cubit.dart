@@ -1,17 +1,19 @@
 import 'package:bloc/bloc.dart';
+import 'package:cleaner_repository/cleaner_repository.dart';
 import 'package:equatable/equatable.dart';
-import 'package:os_cleaner/os_cleaner.dart';
 
 part 'analyze_state.dart';
 
 class AnalyzeCubit extends Cubit<AnalyzeState> {
-  AnalyzeCubit(this.osCleaner) : super(const AnalyzeState());
+  AnalyzeCubit(this._cleanerRepository) : super(const AnalyzeState());
+
+  final CleanerRepository _cleanerRepository;
 
   Future<void> analyze() async {
     emit(state.copyWith(status: AnalyzeStatus.analyzing));
 
     try {
-      final analysis = await osCleaner.analyze();
+      final analysis = await _cleanerRepository.analyze();
 
       emit(
         state.copyWith(
@@ -23,6 +25,4 @@ class AnalyzeCubit extends Cubit<AnalyzeState> {
       emit(state.copyWith(status: AnalyzeStatus.error));
     }
   }
-
-  final OSCleaner osCleaner;
 }

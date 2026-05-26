@@ -2,7 +2,9 @@ include: package:very_good_analysis/analysis_options.yaml
 analyzer:
   errors:
     avoid_catches_without_on_clauses: ignore
+    document_ignores: ignore
     lines_longer_than_80_chars: ignore
+    no_adjacent_strings_in_list: ignore
   exclude:
     - lib/l10n/gen/*
 linter:

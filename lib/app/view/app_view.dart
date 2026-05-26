@@ -1,25 +1,23 @@
+import 'package:cleaner_repository/cleaner_repository.dart';
 import 'package:fcleaner/analyze/analyze.dart';
-
 import 'package:fcleaner/home/home.dart';
 import 'package:fcleaner/l10n/gen/app_localizations.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:os_cleaner/os_cleaner.dart';
 
 class App extends StatelessWidget {
   const App({
-    required this.platformCleaner,
+    required this.cleanerRepository,
     super.key,
   });
 
-  final PlatformCleaner platformCleaner;
+  final CleanerRepository cleanerRepository;
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider(
-      create: (context) => OSCleaner(platformCleaner),
+    return RepositoryProvider.value(
+      value: cleanerRepository,
       child: const AppView(),
     );
   }

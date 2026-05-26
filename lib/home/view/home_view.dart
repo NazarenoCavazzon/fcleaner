@@ -1,10 +1,10 @@
+import 'package:cleaner_repository/cleaner_repository.dart';
 import 'package:fcleaner/home/cubit/home_cubit.dart';
 import 'package:fcleaner/home/view/overview_view.dart';
 import 'package:fcleaner/home/view/system_cleanup_view.dart';
 import 'package:fcleaner/home/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:os_cleaner/os_cleaner.dart';
 
 class Home extends StatelessWidget {
   const Home({
@@ -20,7 +20,7 @@ class Home extends StatelessWidget {
     return BlocProvider(
       create: (context) => HomeCubit(
         cleanUpAnalysis: cleanUpAnalysis,
-        osCleaner: context.read<OSCleaner>(),
+        cleanerRepository: context.read<CleanerRepository>(),
       ),
       child: const HomeView(),
     );

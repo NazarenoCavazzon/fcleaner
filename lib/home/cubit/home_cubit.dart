@@ -1,18 +1,19 @@
 import 'package:bloc/bloc.dart';
+import 'package:cleaner_repository/cleaner_repository.dart';
 import 'package:equatable/equatable.dart';
-import 'package:os_cleaner/os_cleaner.dart';
 
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit({
     required AnalysisResult cleanUpAnalysis,
-    required this.osCleaner,
-  }) : super(
-         HomeState(
-           cleanUpAnalysis: cleanUpAnalysis,
-         ),
-       );
+    required CleanerRepository cleanerRepository,
+  })  : _cleanerRepository = cleanerRepository,
+        super(
+          HomeState(
+            cleanUpAnalysis: cleanUpAnalysis,
+          ),
+        );
 
   void selectTab(HomeTab? tab) {
     emit(state.copyWith(selectedTab: tab));
@@ -45,7 +46,7 @@ class HomeCubit extends Cubit<HomeState> {
         .where((category) => state.selectedCategories[category.id] ?? false)
         .toList();
 
-    final result = osCleaner.clean(
+    final result = _cleanerRepository.clean(
       analysis: state.cleanUpAnalysis,
       categoryIds: categories.map((category) => category.id).toList(),
     );
@@ -69,5 +70,5 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  final OSCleaner osCleaner;
+  final CleanerRepository _cleanerRepository;
 }
